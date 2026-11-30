@@ -123,26 +123,24 @@ namespace LibraryApp.Tests
          * 3. essayer d'updater un livre existant retourne true et a bien ete modifier.
          */
         [Fact]
-        public void UpdateBoo_BookNull_ReturnsFalse()
+        public void UpdateBook_BookNull_ReturnsFalse()
         {
             bool result = _repoTest.UpdateBook(null!);
             Assert.False(result);
         }
 
         [Fact]
-        public void UpdateBook_UnknowBook_ReturnsFalse()
+        public void UpdateBook_UnknownBook_ReturnsFalse()
         {
-            Book falseBook = new Book() { Id = 99, Title = "Test", Isbn = "1236548956214", PublishedYear = 9999 };
-            bool result = _repoTest.UpdateBook(falseBook);
+            Book unknownBook = new Book() { Id = 99, Title = "Test", Isbn = "1236548956214", PublishedYear = 9999 };
+            bool result = _repoTest.UpdateBook(unknownBook);
             Assert.False(result);
         }
 
         [Fact]
-        public void UpdateBook_KnownBook_ReturnTrueAndMidified()
+        public void UpdateBook_KnownBook_ReturnsTrueAndModifiesBook()
         {
-            Book? bookToModified = _repoTest.GetBookById(1);
-            Assert.NotNull(bookToModified);
-            bookToModified.Title = "Test";
+            Book? bookToModified = new Book() { Id = 1, Title = "Test", PublishedYear = 1965, Isbn = "9780441172719" };
 
             bool result = _repoTest.UpdateBook(bookToModified);
             Assert.True(result);
@@ -151,8 +149,6 @@ namespace LibraryApp.Tests
             Assert.NotNull(bookModified);
             Assert.Equal("Test", bookModified.Title);
         }
-
-
 
         /* SearchByTitle
         * 1. chercher un livre qui n'existe pas retourne une liste vide
