@@ -152,12 +152,36 @@ namespace LibraryApp.Tests
 
         /* SearchByTitle
         * 1. chercher un livre qui n'existe pas retourne une liste vide
-        * 2. chercher un livre avec le titre en lowercase retourne bien le livre
+        * 2. chercher un livre avec le mal ecrit en lowercase retourne bien le livre
         * 3. chercher un livre qui contient plusieurs fois le meme morceau de titre renvoie un liste avec tous les livres
         * 4. chercher un livre avec un texte vide retourne une liste vide
         */
 
+        [Fact]
+        public void SearchByTitle_PartialTitle_ReturnsList()
+        {
+            List<Book> foundBooks = _repoTest.SearchByTitle("de").ToList();
+            Assert.Equal(2, foundBooks.Count);
+            Assert.Equal("Harry Potter à l'école des sorciers", foundBooks[0].Title);
+            Assert.Equal("Ramsès : Le Fils de la lumière", foundBooks[1].Title);
+        }
 
+        [Fact]
+        public void SearchByTitle_LowerCaseText_ReturnsList()
+        {
+            List<Book> foundBooks = _repoTest.SearchByTitle("ramsès").ToList();
+            Assert.Single(foundBooks);
+        }
 
+        [Theory]
+        [InlineData("Tutu")]
+        [InlineData("")]
+        [InlineData(" ")]
+        [InlineData(null)]
+        public void SearchByTitle_NoMatchOrBlankText_ReturnsEmptyList(string? text)
+        {
+            List<Book> foundBooks = _repoTest.SearchByTitle(text!).ToList();
+            Assert.Empty(foundBooks);
+        }
     }
 }
