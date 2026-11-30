@@ -61,6 +61,25 @@ namespace LibraryApp.Tests
          * 1. retourne tous les livres quand liste en contient 
          * 2. retourne une liste vide si elle ne contient rien
          */
+        [Fact]
+        public void GetAll_ListNotEmpty_ReturnsBooks()
+        {
+            List<Book> foundBooks = _repoTest.GetAll().ToList();
+            Assert.NotNull(foundBooks);
+        }
+
+        [Fact]
+        public void GetAll_ListEmpty_ReturnEmpty()
+        {
+            _repoTest.DeleteBook(1);
+            _repoTest.DeleteBook(2);
+            _repoTest.DeleteBook(3);
+            List<Book> foundBooks = _repoTest.GetAll().ToList();
+            Assert.Empty(foundBooks);
+
+        }
+
+
         /* AddBook
          * 1. Ajout d'un livre complet retourne ID et le livre en entier
          * 2. Ajout d'un livre null retourne -1
