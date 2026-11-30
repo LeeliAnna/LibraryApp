@@ -57,6 +57,7 @@ namespace LibraryApp.Repositories
         public IEnumerable<Book> SearchByTitle(string title)
         {
             List<Book> foundBooks = new List<Book>();
+            if (string.IsNullOrWhiteSpace(title)) return foundBooks;
             foreach (var book in _books)
             {
                 if (book.Title.Contains(title,StringComparison.OrdinalIgnoreCase)) foundBooks.Add(book); 
