@@ -82,23 +82,67 @@ namespace LibraryApp.Tests
 
         /* AddBook
          * 1. Ajout d'un livre complet retourne ID et le livre en entier
-         * 2. Ajout d'un livre null retourne -1
-         * 3. Ajouter un livre qur une liste vide retourne bien 1
+         * 2. Ajout livre avec incorrect ID retourne le bon ID;
+         * 3. Ajout d'un livre null retourne -1
          * 4. Ajouter un livre apres avoir supprimer tous les livres donne le bon id
          */
+        [Fact]
+        public void AddBook_ValidBook_ReturnsNewIdAndAddsBook()
+        {
+            int result = _repoTest.AddBook(new Book { Id = 4, Title = "Test", PublishedYear = 2025, Isbn = "1254873965784" });
+
+            Assert.Equal(4, result);
+
+            Book? foundBook = _repoTest.GetBookById(result);
+            Assert.NotNull(foundBook);
+            Assert.Equal("Test", foundBook.Title);
+        }
+
+        [Fact]
+        public void AddBook_IdGivenByCaller_IgnoresItAndReturnsNewId()
+        {
+            int result = _repoTest.AddBook(new Book { Id = 99, Title = "Test", PublishedYear = 2025, Isbn = "1254873965784" });
+
+            Assert.Equal(4, result);
+
+            Book? foundBook = _repoTest.GetBookById(result);
+            Assert.NotNull(foundBook);
+            Assert.Equal("Test", foundBook.Title);
+        }
+
+        [Fact]
+        public void AddBook_NullBook_ReturnsMinusOne()
+        {
+            int result = _repoTest.AddBook(null!);
+            Assert.Equal(-1, result);
+        }
+
+        [Fact]
+        public void AddBook_AfterDeleteAll_ReturnsIdFour()
+        {
+            _repoTest.DeleteBook(1);
+            _repoTest.DeleteBook(2);
+            _repoTest.DeleteBook(3);
+
+            int result = _repoTest.AddBook(new Book() { Id = 0, Title = "Test", PublishedYear = 2025, Isbn = "1254873965784" });
+            Assert.Equal(4, result);
+        }
+
+
+
         /* UpdateBook
          * 1. essayer d'updater un livre null retourne false
          * 2. essayer d'updater un livre qui n'existe pas retourne false
          * 3. essayer d'updater un livre existant retourne true et a bien ete modifier.
          */
-         /* SearchByTitle
-         * 1. chercher un livre qui n'existe pas retourne une liste vide
-         * 2. chercher un livre avec le titre en lowercase retourne bien le livre
-         * 3. chercher un livre qui contient plusieurs fois le meme morceau de titre renvoie un liste avec tous les livres
-         * 4. chercher un livre avec un texte vide retourne une liste vide
-         */
+        /* SearchByTitle
+        * 1. chercher un livre qui n'existe pas retourne une liste vide
+        * 2. chercher un livre avec le titre en lowercase retourne bien le livre
+        * 3. chercher un livre qui contient plusieurs fois le meme morceau de titre renvoie un liste avec tous les livres
+        * 4. chercher un livre avec un texte vide retourne une liste vide
+        */
 
 
-        
+
     }
 }
