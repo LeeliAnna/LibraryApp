@@ -8,13 +8,13 @@ namespace LibraryApp.Models
     {
         public int Id { get; set; }
         public string Title { get; set; } = string.Empty;
-        public int ISBN { get; private set; }
-        public DateOnly PublishedYear { get; set; }
+        public string Isbn { get; set; } = string.Empty;
+        public int PublishedYear { get; set; }
 
 
         public override string ToString()
         {
-            return $"{Id} : {Title} - {PublishedYear} - {ISBN}.";
+            return $"{Id} : {Title} - {PublishedYear} - {Isbn}.";
         }
     }
 }
