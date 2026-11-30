@@ -10,13 +10,13 @@ namespace LibraryApp
         {
             IBookRepository repo = new FakeBookRepository();
 
-            Book? livreTrouver = repo.GetBookById(1);
+            Book? foundBook = repo.GetBookById(1);
 
-            if (livreTrouver == null) {
+            if (foundBook == null) {
                 Console.WriteLine("Livre non trouvé.");
             }else
             {
-                Console.WriteLine(livreTrouver.ToString());
+                Console.WriteLine(foundBook.ToString());
             }
         }
     }
