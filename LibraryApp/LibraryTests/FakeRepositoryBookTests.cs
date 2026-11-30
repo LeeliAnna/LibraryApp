@@ -13,10 +13,6 @@ namespace LibraryApp.Tests
             _repoTest = new FakeBookRepository();
         }
 
-        /* GetBookById
-         * 1. retourne un livre avec un bon id
-         * 2. retourn null avec un Id inconnu
-         */
         [Fact]
         public void GetBookById_ValidId_ReturnsBook()
         {
@@ -34,10 +30,6 @@ namespace LibraryApp.Tests
             Assert.Null(foundBook);
         }
 
-        /* DeleteBook
-         * 1. Retourn True quand livre supprimer et get book by ID retourne null
-         * 2. retourne False quand livre non existant
-         */
         [Fact]
         public void DeleteBook_ExistingId_ReturnsTrueAndRemovesBook()
         {
@@ -55,10 +47,6 @@ namespace LibraryApp.Tests
             Assert.False(result);
         }
 
-        /* GetAll
-         * 1. retourne tous les livres quand liste en contient 
-         * 2. retourne une liste vide si elle ne contient rien
-         */
         [Fact]
         public void GetAll_ListNotEmpty_ReturnsBooks()
         {
@@ -78,14 +66,6 @@ namespace LibraryApp.Tests
             Assert.Empty(foundBooks);
 
         }
-
-
-        /* AddBook
-         * 1. Ajout d'un livre complet retourne ID et le livre en entier
-         * 2. Ajout livre avec incorrect ID retourne le bon ID;
-         * 3. Ajout d'un livre null retourne -1
-         * 4. Ajouter un livre apres avoir supprimer tous les livres donne le bon id
-         */
 
         [Fact]
         public void AddBook_IdGivenByCaller_IgnoresItAndReturnsNewId()
@@ -117,11 +97,6 @@ namespace LibraryApp.Tests
             Assert.Equal(4, result);
         }
 
-        /* UpdateBook
-         * 1. essayer d'updater un livre null retourne false
-         * 2. essayer d'updater un livre qui n'existe pas retourne false
-         * 3. essayer d'updater un livre existant retourne true et a bien ete modifier.
-         */
         [Fact]
         public void UpdateBook_BookNull_ReturnsFalse()
         {
@@ -149,13 +124,6 @@ namespace LibraryApp.Tests
             Assert.NotNull(bookModified);
             Assert.Equal("Test", bookModified.Title);
         }
-
-        /* SearchByTitle
-        * 1. chercher un livre qui n'existe pas retourne une liste vide
-        * 2. chercher un livre avec le mal ecrit en lowercase retourne bien le livre
-        * 3. chercher un livre qui contient plusieurs fois le meme morceau de titre renvoie un liste avec tous les livres
-        * 4. chercher un livre avec un texte vide retourne une liste vide
-        */
 
         [Fact]
         public void SearchByTitle_PartialTitle_ReturnsList()
