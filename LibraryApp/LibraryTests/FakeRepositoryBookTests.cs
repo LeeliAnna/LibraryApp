@@ -18,14 +18,15 @@ namespace LibraryApp.Tests
          * 2. retourn null avec un Id inconnu
          */
         [Fact]
-        public void GetBookById_with_valid_id_return_book()
+        public void GetBookById_ValidId_ReturnsBook()
         {
             Book? foundBook = _repoTest.GetBookById(1);
+            Assert.NotNull(foundBook);
             Assert.Equal("Dune", foundBook.Title);
         }
 
         [Fact]
-        public void GetBookById_with_unvalid_id_return_null()
+        public void GetBookById_UnknownId_ReturnsNull()
         {
             Book? foundBook = _repoTest.GetBookById(999);
             Assert.Null(foundBook);
@@ -36,6 +37,8 @@ namespace LibraryApp.Tests
          * 1. Retourn True quand livre supprimer et get book by ID retourne null
          * 2. retourne False quand livre non existant
          */
+
+
         /* GetAll
          * Istanciation de son propre repos
          * 1. retourne tous les livres quand liste en contient 

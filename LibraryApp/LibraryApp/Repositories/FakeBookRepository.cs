@@ -13,7 +13,6 @@ namespace LibraryApp.Repositories
             new Book {Id = 2 , Title = "Harry Potter à l'école des sorciers", PublishedYear = 1998, Isbn ="9782070584628"}, 
             new Book{ Id = 3, Title = "Ramsès : Le Fils de la lumière", PublishedYear = 1995, Isbn = "2266073354" } 
         };
-        
 
         public Book? GetBookById(int id)
         {
