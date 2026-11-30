@@ -37,7 +37,22 @@ namespace LibraryApp.Tests
          * 1. Retourn True quand livre supprimer et get book by ID retourne null
          * 2. retourne False quand livre non existant
          */
+        [Fact]
+        public void DeleteBook_ValidId_returnTrue_GetByIdReturnNull()
+        {
+            IBookRepository repoTestDelete = new FakeBookRepository();
+            bool result = repoTestDelete.DeleteBook(1);
+            Assert.True(result);
+            Book? foundBook = repoTestDelete.GetBookById(1);
+            Assert.Null(foundBook);
+        }
 
+        [Fact]
+        public void DeleteBook_UnknownId_ReturnsFalse()
+        {
+            bool result = _repoTest.DeleteBook(999);
+            Assert.False(result);
+        }
 
         /* GetAll
          * Istanciation de son propre repos
