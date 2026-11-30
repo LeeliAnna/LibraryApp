@@ -21,7 +21,9 @@ namespace LibraryApp.Tests
         public void GetBookById_ValidId_ReturnsBook()
         {
             Book? foundBook = _repoTest.GetBookById(1);
+
             Assert.NotNull(foundBook);
+
             Assert.Equal("Dune", foundBook.Title);
         }
 
@@ -38,12 +40,12 @@ namespace LibraryApp.Tests
          * 2. retourne False quand livre non existant
          */
         [Fact]
-        public void DeleteBook_ValidId_returnTrue_GetByIdReturnNull()
+        public void DeleteBook_ExistingId_ReturnsTrueAndRemovesBook()
         {
-            IBookRepository repoTestDelete = new FakeBookRepository();
-            bool result = repoTestDelete.DeleteBook(1);
+            bool result = _repoTest.DeleteBook(1);
             Assert.True(result);
-            Book? foundBook = repoTestDelete.GetBookById(1);
+
+            Book? foundBook = _repoTest.GetBookById(1);
             Assert.Null(foundBook);
         }
 
