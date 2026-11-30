@@ -35,7 +35,6 @@ namespace LibraryApp.Tests
         }
 
         /* DeleteBook
-         * Istanciation de son propre repos
          * 1. Retourn True quand livre supprimer et get book by ID retourne null
          * 2. retourne False quand livre non existant
          */
@@ -57,7 +56,6 @@ namespace LibraryApp.Tests
         }
 
         /* GetAll
-         * Istanciation de son propre repos
          * 1. retourne tous les livres quand liste en contient 
          * 2. retourne une liste vide si elle ne contient rien
          */
@@ -65,16 +63,18 @@ namespace LibraryApp.Tests
         public void GetAll_ListNotEmpty_ReturnsBooks()
         {
             List<Book> foundBooks = _repoTest.GetAll().ToList();
-            Assert.NotNull(foundBooks);
+            Assert.Equal(3, foundBooks.Count);
         }
 
         [Fact]
-        public void GetAll_ListEmpty_ReturnEmpty()
+        public void GetAll_AllBooksDeleted_ReturnsEmptyList()
         {
             _repoTest.DeleteBook(1);
             _repoTest.DeleteBook(2);
             _repoTest.DeleteBook(3);
+
             List<Book> foundBooks = _repoTest.GetAll().ToList();
+
             Assert.Empty(foundBooks);
 
         }
@@ -83,11 +83,10 @@ namespace LibraryApp.Tests
         /* AddBook
          * 1. Ajout d'un livre complet retourne ID et le livre en entier
          * 2. Ajout d'un livre null retourne -1
-         * 3. Ajouter un livre qur une liste vide retourne bien 1 (necessite son propre repos)
+         * 3. Ajouter un livre qur une liste vide retourne bien 1
          * 4. Ajouter un livre apres avoir supprimer tous les livres donne le bon id
          */
         /* UpdateBook
-         * Instanciation d'un nouveau repos
          * 1. essayer d'updater un livre null retourne false
          * 2. essayer d'updater un livre qui n'existe pas retourne false
          * 3. essayer d'updater un livre existant retourne true et a bien ete modifier.
