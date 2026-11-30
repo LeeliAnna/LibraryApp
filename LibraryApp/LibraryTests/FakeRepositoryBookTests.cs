@@ -1,0 +1,66 @@
+﻿using LibraryApp.Interfaces;
+using LibraryApp.Models;
+using LibraryApp.Repositories;
+
+namespace LibraryApp.Tests
+{
+    public class FakeRepositoryBookTests
+    {
+        private readonly IBookRepository _repoTest;
+
+        public FakeRepositoryBookTests()
+        {
+            _repoTest = new FakeBookRepository();
+        }
+
+        /* GetBookById
+         * 1. retourne un livre avec un bon id
+         * 2. retourn null avec un Id inconnu
+         */
+        [Fact]
+        public void GetBookById_with_valid_id_return_book()
+        {
+            Book? foundBook = _repoTest.GetBookById(1);
+            Assert.Equal("Dune", foundBook.Title);
+        }
+
+        [Fact]
+        public void GetBookById_with_unvalid_id_return_null()
+        {
+            Book? foundBook = _repoTest.GetBookById(999);
+            Assert.Null(foundBook);
+        }
+
+        /* DeleteBook
+         * Istanciation de son propre repos
+         * 1. Retourn True quand livre supprimer et get book by ID retourne null
+         * 2. retourne False quand livre non existant
+         */
+        /* GetAll
+         * Istanciation de son propre repos
+         * 1. retourne tous les livres quand liste en contient 
+         * 2. retourne une liste vide si elle ne contient rien
+         */
+        /* AddBook
+         * 1. Ajout d'un livre complet retourne ID et le livre en entier
+         * 2. Ajout d'un livre null retourne -1
+         * 3. Ajouter un livre qur une liste vide retourne bien 1 (necessite son propre repos)
+         * 4. Ajouter un livre apres avoir supprimer tous les livres donne le bon id
+         */
+        /* UpdateBook
+         * Instanciation d'un nouveau repos
+         * 1. essayer d'updater un livre null retourne false
+         * 2. essayer d'updater un livre qui n'existe pas retourne false
+         * 3. essayer d'updater un livre existant retourne true et a bien ete modifier.
+         */
+         /* SearchByTitle
+         * 1. chercher un livre qui n'existe pas retourne une liste vide
+         * 2. chercher un livre avec le titre en lowercase retourne bien le livre
+         * 3. chercher un livre qui contient plusieurs fois le meme morceau de titre renvoie un liste avec tous les livres
+         * 4. chercher un livre avec un texte vide retourne une liste vide
+         */
+
+
+        
+    }
+}
