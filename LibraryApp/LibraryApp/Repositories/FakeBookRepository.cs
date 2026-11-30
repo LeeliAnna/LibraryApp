@@ -8,11 +8,18 @@ namespace LibraryApp.Repositories
 {
     public class FakeBookRepository : IBookRepository
     {
-        private List<Book> _books = new() {
-            new Book { Id = 1, Title = "Dune", PublishedYear = 1965, Isbn = "9780441172719" },
-            new Book {Id = 2 , Title = "Harry Potter à l'école des sorciers", PublishedYear = 1998, Isbn ="9782070584628"}, 
-            new Book{ Id = 3, Title = "Ramsès : Le Fils de la lumière", PublishedYear = 1995, Isbn = "2266073354" } 
-        };
+        private List<Book> _books;
+        private int _lastId = 0;
+
+        public FakeBookRepository()
+        {
+            _books = new List<Book>();
+            _books.Add(new Book { Id = 1, Title = "Dune", PublishedYear = 1965, Isbn = "9780441172719" });
+            _books.Add(new Book { Id = 2, Title = "Harry Potter à l'école des sorciers", PublishedYear = 1998, Isbn = "9782070584628" });
+            _books.Add(new Book { Id = 3, Title = "Ramsès : Le Fils de la lumière", PublishedYear = 1995, Isbn = "2266073354" });
+            _lastId = _books.Max(b => b.Id);
+        }
+
 
         public Book? GetBookById(int id)
         {
@@ -32,10 +39,10 @@ namespace LibraryApp.Repositories
         public int AddBook(Book book)
         {
             if (book == null) return -1;
-            int newId = (_books.Count == 0) ? 1 : _books.Max(b => b.Id) + 1;
-            book.Id = newId;
+            _lastId++;
+            book.Id = _lastId;
             _books.Add(book);
-            return newId;
+            return book.Id;
         }
 
         public bool UpdateBook(Book book)
