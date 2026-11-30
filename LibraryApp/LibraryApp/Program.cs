@@ -19,51 +19,59 @@ namespace LibraryApp
                 Console.WriteLine("Livre non trouvé.");
             }else
             {
-                Console.WriteLine(foundBook.ToString());
+                Console.WriteLine(foundBook);
             }
-            // supprimer, et afficher le résultat de chaque étape.
 
             Console.WriteLine("-------------");
             Console.WriteLine("| Add Books |");
             Console.WriteLine("-------------");
-            repo.AddBook(new Book() { Id = 0, Title = "Harry Potter et la chambre des secrets", PublishedYear = 1998, Isbn = "978-2070584642" });
+            int resultAdd = repo.AddBook(new Book() { Id = 0, Title = "Harry Potter et la chambre des secrets", PublishedYear = 1998, Isbn = "978-2070584642" });
 
             List<Book> books = repo.GetAll().ToList();
 
+            Console.WriteLine($"Id du livre ajouté : {resultAdd}");
             foreach (var book in books)
             {
-                Console.WriteLine(book.ToString());
+                Console.WriteLine(book);
             }
 
 
             Console.WriteLine("----------------");
             Console.WriteLine("| Update Books |");
             Console.WriteLine("----------------");
-            repo.UpdateBook(new Book() { Id = 1, Title = "Test", Isbn ="0000000000000", PublishedYear = 2000});
+            bool resultUpdate = repo.UpdateBook(new Book() { Id = 1, Title = "Test", Isbn ="000-0000000000", PublishedYear = 2000});
 
             foundBook = repo.GetBookById(1);
-            if (foundBook == null)
+            if (!resultUpdate)
             {
                 Console.WriteLine("Livre non trouvé.");
             }
             else
             {
-                Console.WriteLine(foundBook.ToString());
+                Console.WriteLine(foundBook);
             }
 
             Console.WriteLine("----------------");
             Console.WriteLine("| Delete Books |");
             Console.WriteLine("----------------");
-            repo.DeleteBook(1);
+            bool resultDelete = repo.DeleteBook(1);
 
-            foundBook = repo.GetBookById(1);
-            if (foundBook == null)
+            if (!resultDelete)
             {
                 Console.WriteLine("Livre non trouvé.");
             }
             else
             {
-                Console.WriteLine(foundBook.ToString());
+                Console.WriteLine("Livre supprimé");
+            }
+
+            Console.WriteLine("-----------------------");
+            Console.WriteLine("| SearchByTitle Books |");
+            Console.WriteLine("-----------------------");
+            List<Book> foundBooks = repo.SearchByTitle("harry").ToList();
+            foreach (var b in foundBooks)
+            {
+                Console.WriteLine(b);
             }
 
         }
