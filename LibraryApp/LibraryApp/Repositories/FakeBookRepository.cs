@@ -14,9 +14,9 @@ namespace LibraryApp.Repositories
         public FakeBookRepository()
         {
             _books = new List<Book>();
-            _books.Add(new Book { Id = 1, Title = "Dune", PublishedYear = 1965, Isbn = "9780441172719" });
-            _books.Add(new Book { Id = 2, Title = "Harry Potter à l'école des sorciers", PublishedYear = 1998, Isbn = "9782070584628" });
-            _books.Add(new Book { Id = 3, Title = "Ramsès : Le Fils de la lumière", PublishedYear = 1995, Isbn = "2266073354" });
+            _books.Add(new Book { Id = 1, Title = "Dune", PublishedYear = 1965, Isbn = "978-0441172719" });
+            _books.Add(new Book { Id = 2, Title = "Harry Potter à l'école des sorciers", PublishedYear = 1998, Isbn = "978-2070584628" });
+            _books.Add(new Book { Id = 3, Title = "Ramsès : Le Fils de la lumière", PublishedYear = 1995, Isbn = "978-2266073354" });
             _lastId = _books.Max(b => b.Id);
         }
 
