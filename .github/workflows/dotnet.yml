@@ -9,7 +9,7 @@ on:
       - '**'
 
 jobs:
-  buidl-an-test:
+  build-and-test:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Repository
@@ -21,10 +21,10 @@ jobs:
           dotnet-version: '10.0.x'
 
       - name: Restaurer les packages
-        run: dotnet restore LibraryApp.slnx
+        run: dotnet restore LibraryApp/LibraryApp.slnx
 
       - name: Compiler
-        run: dotnet build ./LibraryApp/LibraryApp.slnx --configuration Release --no-restore
+        run: dotnet build LibraryApp/LibraryApp.slnx --configuration Release --no-restore
 
       - name: Lancer les tests
-        run: dotnet test ./LibraryApp/LibraryTests/LibraryApp.Tests.csproj --configuration Release --no-build
+        run: dotnet test LibraryApp/LibraryTests/LibraryApp.Tests.csproj --configuration Release --no-build
