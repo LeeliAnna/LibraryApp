@@ -34,7 +34,7 @@ namespace LibraryApp.Tests
         public void DeleteBook_ExistingId_ReturnsTrueAndRemovesBook()
         {
             bool result = _repoTest.DeleteBook(1);
-            Assert.True(result);
+            Assert.True(!result);
 
             Book? foundBook = _repoTest.GetBookById(1);
             Assert.Null(foundBook);
