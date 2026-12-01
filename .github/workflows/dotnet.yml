@@ -1,19 +1,30 @@
-name: Découverte
+name: .NET Build and Tests
 
 on:
   push:
     branches:
       - '**'
+  pull_request:
+    branches:
+      - '**'
 
 jobs:
-  hello:
+  buidl-an-test:
     runs-on: ubuntu-latest
     steps:
-      - name: Dire bonjour
-        run: echo "Bonjour depuis GitHub Actions"
+      - name: Checkout Repository
+        uses: actions/checkout@v5
+        
+      - name: Installer .NET
+        uses: actions/setup-dotnet@v5
+        with: 
+          version: dotnet-version: '10.0.x'
 
-      - name: Récupérer le code du repo
-        uses: actions/checkout@v4
+      - name: Restaurer les packages
+        run: dotnet restore .\LibaryApp\Libaryapp.slnx
 
-      - name: Lister les fichiers
-        run: ls -R
+      - name: Compiler
+        run: dotnet build .\LibraryApp\LibraryApp.slnx --configuration Realease --no-restore
+
+      - name: Lancer les tests
+        rue: dotnet test .\LibraryApp\LibryTests\LibraryApp.Tests.csproj --configuration Realease --no-build
