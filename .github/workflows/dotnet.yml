@@ -1,4 +1,4 @@
-name: .NET Build and Tests
+name: .NET Build et Tests
 
 on:
   push:
@@ -27,4 +27,4 @@ jobs:
         run: dotnet build .\LibraryApp\LibraryApp.slnx --configuration Realease --no-restore
 
       - name: Lancer les tests
-        rue: dotnet test .\LibraryApp\LibryTests\LibraryApp.Tests.csproj --configuration Realease --no-build
+        run: dotnet test .\LibraryApp\LibryTests\LibraryApp.Tests.csproj --configuration Realease --no-build
