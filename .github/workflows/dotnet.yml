@@ -14,11 +14,11 @@ jobs:
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v5
-        
+
       - name: Installer .NET
         uses: actions/setup-dotnet@v5
         with: 
-          version: dotnet-version: '10.0.x'
+          dotnet-version: '10.0.x'
 
       - name: Restaurer les packages
         run: dotnet restore .\LibaryApp\Libaryapp.slnx
