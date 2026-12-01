@@ -27,4 +27,4 @@ jobs:
         run: dotnet build ./LibraryApp/LibraryApp.slnx --configuration Realease --no-restore
 
       - name: Lancer les tests
-        run: dotnet test ./LibraryApp/LibryTests/LibraryApp.Tests.csproj --configuration Realease --no-build
+        run: dotnet test ./LibraryApp/LibraryTests/LibraryApp.Tests.csproj --configuration Realease --no-build
