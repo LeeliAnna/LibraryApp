@@ -1,0 +1,19 @@
+name: Découverte
+
+on:
+  push:
+    branches:
+      - '**'
+
+jobs:
+  hello:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dire bonjour
+        run: echo "Bonjour depuis GitHub Actions"
+
+      - name: Récupérer le code du repo
+        uses: actions/checkout@v4
+
+      - name: Lister les fichiers
+        run: ls -R
