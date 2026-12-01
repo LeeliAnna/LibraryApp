@@ -27,14 +27,8 @@ namespace LibraryApp
             Console.WriteLine("-------------");
             int resultAdd = repo.AddBook(new Book() { Id = 0, Title = "Harry Potter et la chambre des secrets", PublishedYear = 1998, Isbn = "978-2070584642" });
 
-            List<Book> books = repo.GetAll().ToList();
-
             Console.WriteLine($"Id du livre ajouté : {resultAdd}");
-            foreach (var book in books)
-            {
-                Console.WriteLine(book);
-            }
-
+            ShowBooks(repo.GetAll());
 
             Console.WriteLine("----------------");
             Console.WriteLine("| Update Books |");
@@ -68,12 +62,16 @@ namespace LibraryApp
             Console.WriteLine("-----------------------");
             Console.WriteLine("| SearchByTitle Books |");
             Console.WriteLine("-----------------------");
-            List<Book> foundBooks = repo.SearchByTitle("harry").ToList();
-            foreach (var b in foundBooks)
-            {
-                Console.WriteLine(b);
-            }
+            ShowBooks(repo.SearchByTitle("harry"));
 
+        }
+
+        private static void ShowBooks(IEnumerable<Book> list)
+        {
+            foreach (var book in list)
+            {
+                Console.WriteLine(book);
+            }
         }
     }
 }
